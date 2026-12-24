@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+.viz-root{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;
+ --series-1:#257de0;--series-2:#f47230;--g1:#d9d9d9;--g2:#b3b3b3;--g3:#8c8c8c}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:var(--surface-1);font-family:"Segoe UI",system-ui,sans-serif;color:var(--text-primary)}
+.viz-root{padding:56px 64px 40px;height:100%;display:flex;flex-direction:column}
+h1{font-size:44px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+h1 .ar{font-weight:700}
+.sub{font-size:21px;color:var(--text-secondary);margin-top:10px}
+.hero{display:flex;align-items:flex-end;gap:40px;margin-top:40px}
+.big{font-size:128px;font-weight:600;line-height:.9;color:var(--text-primary);letter-spacing:-3px}
+.bigl{font-size:22px;color:var(--text-secondary);max-width:340px;line-height:1.35;padding-bottom:8px}
+.bigl b{color:var(--text-primary)}
+.tiles{display:flex;gap:16px;margin-top:28px}
+.tile{flex:1;border:1px solid var(--grid);border-radius:12px;padding:16px 20px}
+.tile .v{font-size:34px;font-weight:600}
+.tile .l{font-size:16px;color:var(--text-secondary);margin-top:2px;line-height:1.3}
+h2{font-size:22px;font-weight:600;margin-top:40px}
+h2 span{font-weight:400;color:var(--text-secondary);font-size:18px}
+.bar{display:flex;gap:2px;margin-top:14px;height:28px}
+.blk{border-radius:4px;color:#fff;font-size:14px;font-weight:600;padding:5px 8px;white-space:nowrap}
+.seg-topic{background:var(--series-1)}.seg-talk{background:var(--g1);color:#191919}.seg-fill{background:var(--g2)}.seg-sil{background:var(--g3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:16px;color:var(--text-secondary)}
+.li{display:flex;align-items:center;gap:7px}.li b{color:var(--text-primary);font-weight:600}
+.li i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.grid{stroke:var(--grid);stroke-width:1}.tick{font-size:13px;fill:var(--text-secondary)}
+.lab{font-size:14px;fill:var(--text-primary);font-weight:600}
+.oth{fill:var(--series-1)}.har{fill:var(--series-2)}
+.chart{margin-top:10px}
+.foot{margin-top:auto;font-size:14.5px;color:var(--text-secondary);line-height:1.5;border-top:1px solid var(--grid);padding-top:16px}
+.foot b{color:var(--text-primary);font-weight:600}
+</style></head><body><div class="viz-root">
+<h1>How much of <span class="ar" dir="rtl">بلال بالليل</span> is sex talk?</h1>
+<div class="sub">All 99 episodes transcribed and measured: 209 hours of video, 1.75 million words.</div>
+<div class="hero"><div class="big">4.3%</div>
+<div class="bigl">of the show's <b>real talk</b> is sex talk or sexualized talk about girls: <b>7.8 hours</b>, every second checked.</div></div>
+<div class="tiles">
+<div class="tile"><div class="v">3.6%</div><div class="l">strict sex talk only<br>(6.6 h)</div></div>
+<div class="tile"><div class="v">5.2%</div><div class="l">estimated total, incl. talk with no keyword (4.3–6.3%)</div></div>
+<div class="tile"><div class="v">22%</div><div class="l">of it is harassment or abuse stories, mostly callers'</div></div>
+</div>
+<h2>Where the 209 hours go</h2>
+<div class="bar">{{BLOCKS}}</div>
+<div class="legend">{{LEGEND}}</div>
+<h2>Share of real talk, per episode <span>· episode 1 → 99</span></h2>
+<div class="legend"><span class="li"><i class="seg-topic"></i>Sex &amp; girls talk</span><span class="li"><i style="background:var(--series-2)"></i>Harassment / abuse stories</span><span class="li">38 episodes have none · 13 are above 10%</span></div>
+<div class="chart">{{SVG}}</div>
+<div class="foot"><b>Method.</b> Transcribed with the open fihrIA-ASR model. Keyword hits in Darija, French and English were read by an AI reviewer, who marked each on-topic story from its setup to where the talk moved on, plus a random sample of 178 passages for talk with no keyword. Real talk (≈181 h) excludes silence, music, intros, outros, shout-outs and donation goals.
+<b>Limits:</b> automatic transcripts, one AI reviewer, time counted in 15–25 s chunks.</div>
+</div></body></html>

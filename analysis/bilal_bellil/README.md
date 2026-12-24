@@ -290,3 +290,9 @@ A `window_id` is `<video_id>#<n>`. Join to episodes on `video_id`, and to segmen
 - **Stratum C:** 0 of 60 blocks were on topic, so the upper bound is wide (about +3.6 points in the worst case).
 - **Per-episode shares** remove only the hand-marked non-talk. The filler estimate is corpus-wide and not split per episode.
 - **Audience note:** this concerns a real public show. Present the figures as measured shares with their method and limits, not as exact facts.
+
+### `visuals/`
+- `tweet.png` (16:9, for X/Twitter) and `post.png` (4:5, detailed): the two published images.
+- `make_tweet.py` and `make_post.py` (+ `post_template.html`) rebuild them from `data/`. Each writes an HTML file; render it with headless Chrome:
+  `chrome --headless=new --force-device-scale-factor=2 --window-size=1600,900 --screenshot=tweet.png tweet.html`
+  (use `--window-size=1080,1350` for the post).
