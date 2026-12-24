@@ -96,12 +96,14 @@ ORDER BY v.publication_date, s.video_id, s.start_seconds
 """
 
 
-def find_windows(conn, matcher: Matcher, tiers=TIERS, before=1, after=1):
-    """Yields one window per run of hit segments, widened by `before`/`after` neighbours; overlapping
-    or touching windows are merged."""
+def find_windows(conn, matcher: Matcher, tiers=TIERS, before=1, after=1, context_s=None, only=None):
+    """Yields one window per run of hit segments, widened by `before`/`after` neighbours (or, with
+    context_s, by every segment overlapping context_s seconds before/after the hit); overlapping or
+    touching windows are merged. `only`: a set of video ids to search, None = all done videos."""
     by_video = {}
     for r in conn.execute(SEGMENTS_SQL):
-        by_video.setdefault(r["video_id"], []).append(dict(r))
+        if only is None or r["video_id"] in only:
+            by_video.setdefault(r["video_id"], []).append(dict(r))
     for vid, segs in by_video.items():
         hits = {}
         for i, s in enumerate(segs):
@@ -110,7 +112,12 @@ def find_windows(conn, matcher: Matcher, tiers=TIERS, before=1, after=1):
                 hits[i] = found
         spans = []
         for i in sorted(hits):
-            lo, hi = max(0, i - before), min(len(segs) - 1, i + after)
+            if context_s is None:
+                lo, hi = max(0, i - before), min(len(segs) - 1, i + after)
+            else:
+                t0, t1 = segs[i]["start_seconds"] - context_s, segs[i]["end_seconds"] + context_s
+                lo = next(k for k in range(i + 1) if segs[k]["end_seconds"] > t0)
+                hi = max(k for k in range(i, len(segs)) if segs[k]["start_seconds"] < t1)
             if spans and lo <= spans[-1][1] + 1:
                 spans[-1][1] = hi
             else:
@@ -141,11 +148,12 @@ def _hms(sec: float) -> str:
     return f"{sec // 3600:02}:{sec % 3600 // 60:02}:{sec % 60:02}"
 
 
-def write_windows(conn, lexicon: Path, out_dir: Path, tiers=TIERS, before=1, after=1) -> dict:
+def write_windows(conn, lexicon: Path, out_dir: Path, tiers=TIERS, before=1, after=1, context_s=None,
+                  only=None) -> dict:
     matcher = Matcher(load_lexicon(lexicon))
     name = Path(lexicon).stem
     out_dir.mkdir(parents=True, exist_ok=True)
-    wins = list(find_windows(conn, matcher, tiers, before, after))
+    wins = list(find_windows(conn, matcher, tiers, before, after, context_s, only))
     terms, term_videos, examples = Counter(), {}, {}
     with open(out_dir / f"{name}.jsonl", "w", encoding="utf-8", newline="\n") as fj, \
             open(out_dir / f"{name}.txt", "w", encoding="utf-8") as ft:
@@ -178,9 +186,12 @@ def write_windows(conn, lexicon: Path, out_dir: Path, tiers=TIERS, before=1, aft
             w_ = csv.writer(f)
             w_.writerow(VERDICT_COLUMNS)
             w_.writerows([w["window_id"], "", "", ""] for w in wins)
-    total = conn.execute("SELECT COUNT(*), COALESCE(SUM(end_seconds-start_seconds),0) FROM transcript_segments s "
-                         "JOIN videos v USING(video_id) WHERE s.text IS NOT NULL AND v.processing_status='done'"
-                         ).fetchone()
+    total = [0, 0.0]
+    for vid, n, d in conn.execute("SELECT s.video_id, COUNT(*), SUM(end_seconds-start_seconds) FROM transcript_segments s "
+                                  "JOIN videos v USING(video_id) WHERE TRIM(s.text) <> '' AND "
+                                  "v.processing_status='done' GROUP BY s.video_id"):
+        if only is None or vid in only:
+            total[0] += n; total[1] += d
     win_s = sum(w["end_seconds"] - w["start_seconds"] for w in wins)
     return {"windows": len(wins), "hit_segments": sum(len(w["hit_segment_ids"]) for w in wins),
             "segments": total[0], "window_minutes": round(win_s / 60, 1),
@@ -193,10 +204,13 @@ VERDICT_COLUMNS = ["window_id", "verdict", "segment_ids", "note"]
 VERDICTS = {"yes", "no", "unsure"}
 
 
-def tally(conn, lexicon: Path, out_dir: Path) -> dict:
+def tally(conn, lexicon: Path, out_dir: Path, only=None) -> dict:
     """Share of speech time judged on-topic, from <name>_verdicts.csv (filled by an AI or a person).
     A 'yes' window counts the segments listed in segment_ids, or its hit segments if that is empty.
-    Segment-level: a counted segment adds its whole duration, so this slightly overstates the time."""
+    segment_ids may name any segment of the window's video (the reviewer may have read a wider context).
+    `only`: the same video-id set given to write_windows, so videos with no window count as 0.
+    Segment-level: a counted segment adds its whole duration, so this slightly overstates the time.
+    Speech time = segments with non-empty text (VAD regions; empty model output is not speech)."""
     name = Path(lexicon).stem
     wins = {}
     with open(out_dir / f"{name}.jsonl", encoding="utf-8") as f:
@@ -205,6 +219,7 @@ def tally(conn, lexicon: Path, out_dir: Path) -> dict:
             wins[w["window_id"]] = w
     counted = {"yes": set(), "unsure": set()}
     counts, errors, judged = Counter(), [], set()
+    seg_video = dict(conn.execute("SELECT segment_id, video_id FROM transcript_segments"))
     with open(out_dir / f"{name}_verdicts.csv", encoding="utf-8-sig", newline="") as f:
         for n, row in enumerate(csv.DictReader(f), 2):
             wid, v = (row.get("window_id") or "").strip(), (row.get("verdict") or "").strip().lower()
@@ -217,8 +232,8 @@ def tally(conn, lexicon: Path, out_dir: Path) -> dict:
                 errors.append(f"line {n}: verdict {v!r} is not one of yes/no/unsure")
                 continue
             ids = [int(x) for x in re.findall(r"\d+", row.get("segment_ids") or "")]
-            if bad := set(ids) - set(wins[wid]["segment_ids"]):
-                errors.append(f"line {n}: segment_ids {sorted(bad)} are not in window {wid}")
+            if bad := {i for i in ids if seg_video.get(i) != wins[wid]["video_id"]}:
+                errors.append(f"line {n}: segment_ids {sorted(bad)} are not in the video of window {wid}")
                 continue
             judged.add(wid)
             counts[v] += 1
@@ -230,7 +245,9 @@ def tally(conn, lexicon: Path, out_dir: Path) -> dict:
     videos = {}
     for r in conn.execute("SELECT s.segment_id, s.video_id, s.end_seconds - s.start_seconds AS d, v.title, "
                           "v.publication_date FROM transcript_segments s JOIN videos v USING(video_id) "
-                          "WHERE s.text IS NOT NULL AND v.processing_status='done'"):
+                          "WHERE TRIM(s.text) <> '' AND v.processing_status='done'"):
+        if only is not None and r["video_id"] not in only:
+            continue
         v = videos.setdefault(r["video_id"], {"video_id": r["video_id"], "title": r["title"],
                                               "publication_date": r["publication_date"],
                                               "speech_s": 0.0, "yes_s": 0.0, "unsure_s": 0.0})

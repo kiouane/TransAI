@@ -260,6 +260,10 @@ def test_windows_merge_neighbours_and_filter_tiers(tmp_path):
     assert wins[0]["link"] == "https://y/watch?v=v1&t=10s" and len(wins[0]["hit_segment_ids"]) == 2
     assert [(w["start_seconds"], w["end_seconds"]) for w in topics.find_windows(conn, m, tiers=("strong",))] \
         == [(10, 39), (70, 89)]
+    # context_s=0 keeps only the hit segments themselves, so the three hits no longer merge
+    assert [(w["start_seconds"], w["end_seconds"]) for w in topics.find_windows(conn, m, context_s=0)] \
+        == [(20, 29), (40, 49), (80, 89)]
+    assert list(topics.find_windows(conn, m, only={"other"})) == []      # only: other videos are skipped
     out = topics.write_windows(conn, _lex(tmp_path), tmp_path / "w")
     assert out["windows"] == 2 and (tmp_path / "w" / "l.txt").read_text(encoding="utf-8").count("===") == 2
 

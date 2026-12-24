@@ -175,6 +175,10 @@ def main(argv=None):
     p.add_argument("--tally", metavar="WORDLIST", help="count speech time judged on-topic from "
                    "exports/windows/<name>_verdicts.csv (after --windows and the AI review)")
     p.add_argument("--tiers", default="strong,insult,context", help="word-list tiers that open a window (with --windows)")
+    p.add_argument("--context-s", type=float, metavar="S", help="with --windows: keep S seconds before and after "
+                   "each hit (default: one segment each side)")
+    p.add_argument("--only", metavar="FILE", help="with --windows/--tally: only the video ids listed in FILE "
+                   "(one per line)")
     p.add_argument("--limit", type=int, help="process at most N videos this run")
     p.add_argument("--prepare", action="store_true", help="download + VAD all pending videos and keep their audio "
                    "as FLAC in local_audio, so a GPU machine can transcribe them without contacting YouTube")
@@ -228,17 +232,19 @@ def main(argv=None):
             conn.execute("INSERT INTO segment_corrections(segment_id, text) VALUES (?,?)", (int(a.correct[0]), a.correct[1]))
         print("correction stored; raw text unchanged")
         return 0
+    only = set(Path(a.only).read_text(encoding="utf-8").split()) if a.only else None
     if a.windows:
         from dte import topics
         tiers = tuple(t.strip() for t in a.tiers.split(",") if t.strip())
         if bad := set(tiers) - set(topics.TIERS):
             p.error(f"unknown tier(s) {sorted(bad)}; choose from {topics.TIERS}")
-        print(topics.write_windows(conn, Path(a.windows), cfg.export_dir / "windows", tiers))
+        print(topics.write_windows(conn, Path(a.windows), cfg.export_dir / "windows", tiers,
+                                   context_s=a.context_s, only=only))
         return 0
     if a.tally:
         from dte import topics
         try:
-            s = topics.tally(conn, Path(a.tally), cfg.export_dir / "windows")
+            s = topics.tally(conn, Path(a.tally), cfg.export_dir / "windows", only=only)
         except (FileNotFoundError, ValueError) as e:
             sys.exit(f"tally: {e}")
         print(s)

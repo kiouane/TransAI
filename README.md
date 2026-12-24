@@ -71,6 +71,8 @@ python main.py --channel "https://www.youtube.com/@CHANNEL"          # 3. whole 
 | `--limit N` | Processes at most N videos this run |
 | `--windows lexicons/football.txt [--tiers strong,insult]` | Cuts context windows around segments that contain a listed word (see Topic windows) |
 | `--tally lexicons/football.txt` | Counts the speech time judged on topic in `windows/football_verdicts.csv` |
+| `--context-s S` | With `--windows`: keep S seconds before and after each hit instead of one segment each side |
+| `--only FILE` | With `--windows` / `--tally`: only the video ids listed in FILE (one per line) |
 | `--prepare` | Downloads and runs VAD on every pending video, keeps its audio as FLAC in `data/local_audio` (before a GPU rental) |
 | `--snapshot FILE` | Writes a consistent, integrity-checked copy of the database, safe while a run is writing |
 | `--serve` | Starts the ASR server and keeps the model loaded; later runs reuse it |
