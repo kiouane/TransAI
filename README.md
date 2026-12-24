@@ -6,6 +6,8 @@ and English kept as spoken.
 
 It runs fully offline after setup, on CPU. It uses **no paid APIs and no LLM calls**.
 
+The idea came from the beef between Bilal Fraiha and Souhail.
+
 ```
 channel URL ──yt-dlp──► video list (SQLite) ──yt-dlp + ffmpeg──► 16 kHz mono WAV
    ──Silero VAD──► speech segments (≤25 s, absolute timestamps) ──fihrIA-ASR-1.7B (llama.cpp)──► text
