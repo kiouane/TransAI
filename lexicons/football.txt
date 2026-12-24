@@ -1,0 +1,31 @@
+# Example word list: talk about football. Copy it and write your own list for your theme.
+#
+# Format: [strong] / [insult] / [context] headers, terms separated by commas (, or ،) or newlines,
+# '#' starts a comment. Spelling details do not matter: matching ignores hamza/alef forms (أ إ آ -> ا),
+# ة/ه, ى/ي, diacritics, accents (é -> e), case and stretched letters. Arabic terms also match with
+# glued prefixes and endings (و ف ب ل ك د كي كا غا + ال ; ها هم كم نا ات ين ك و ي), so write the bare word.
+#
+# Tiers (choose which ones open a window with --tiers):
+#   ignore  = word forms that must never count (بهدف = "in order to", not "with a goal")
+#   strong  = clearly on topic
+#   insult  = insults linked to the topic, to review separately (none in this example)
+#   context = words often on topic but with other common meanings
+#
+# The ASR model writes Darija in Arabic script, so write Darija terms in Arabic script, not arabizi.
+
+[strong]
+# --- Darija / Arabic ---
+كورة، ماتش، ملعب، مدرب، هدف، اهداف، بينالتي، حارس المرمى، كاس العالم، البطولة، المنتخب
+# --- French ---
+football, foot, buteur, stade, entraineur, gardien de but, penalty, hors-jeu
+# --- English ---
+soccer, goal, goalkeeper, stadium, striker, coach, offside, world cup
+
+[context]
+نلعب، كيلعب، جمهور، تيران، فريق
+match, equipe, supporter, supporters, team, fans
+
+[ignore]
+# Exact word forms that look like a listed word with a prefix/ending but are ordinary words.
+# Add here any false hit you find in football_terms.csv (write the form as it appears in "heard").
+بهدف

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Darija Transcript Engine after boot and every 6 hours
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=6h
+
+[Install]
+WantedBy=timers.target

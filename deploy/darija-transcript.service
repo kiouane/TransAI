@@ -1,0 +1,19 @@
+# Background worker: picks up new videos on every channel, then transcribes everything pending.
+# Interrupted work resumes automatically on the next start (crash, reboot, timer).
+# Install: see README "Background service". Replace /opt/darija-transcript-engine and the user.
+[Unit]
+Description=Darija Transcript Engine - transcribe pending YouTube videos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dte
+WorkingDirectory=/opt/darija-transcript-engine
+ExecStart=/opt/darija-transcript-engine/.venv/bin/python main.py --update
+TimeoutStartSec=infinity
+Nice=10
+# Exit 2 = run stopped on purpose (YouTube block / repeated failures): wait for the timer, do not hammer.
+SuccessExitStatus=2
+Restart=on-failure
+RestartSec=10min

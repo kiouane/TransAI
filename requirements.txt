@@ -1,0 +1,5 @@
+# yt-dlp must stay recent: YouTube changes often. [default] pulls yt-dlp-ejs (needs deno, installed by install.sh).
+yt-dlp[default]>=2026.12.12
+onnxruntime>=1.20,<2
+numpy>=1.26,<3
+pytest>=8
