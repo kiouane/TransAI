@@ -1,0 +1,13 @@
+# indexes into mid_print.txt judged EMPTY under the rule in midsample.py; all other points judged TALK
+# re-judged on full text: 44 (shout-out turns into an opinion) and 159 (donation thanks turns into a story reaction) moved to TALK
+6 donation/hype goal
+54 tomorrow's clinic announcement
+56 mic check / can you hear me
+80 1-second garbage fragment
+82 schedule + form/Instagram announcement
+92 caller connection check
+104 musical break
+128 caller connection check (allo? can't see stream)
+130 sub thanks / sub count
+150 donation goal percentage
+191 subs-to-charity announcement

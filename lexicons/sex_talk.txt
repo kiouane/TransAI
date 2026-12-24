@@ -1,0 +1,111 @@
+# Word list: talk about sex, women's bodies and "boys talk" about women.
+#
+# Format: [strong] / [insult] / [context] headers, terms separated by commas (, or ،) or newlines,
+# '#' starts a comment. Spelling details do not matter: matching ignores hamza/alef forms (أ إ آ -> ا),
+# ة/ه, ى/ي, diacritics, accents (é -> e), case and stretched letters. Arabic terms also match with
+# glued prefixes and endings (و ف ب ل ك د كي كا غا + ال ; ها هم كم نا ات ين ك و ي), so write the bare word.
+#
+# Tiers:
+#   ignore  = word forms that must never count (taxi = تا+كس+ي, couscous = ك+سكس+و)
+#   strong  = explicitly sexual (acts, genitals, porn, prostitution, sexual harassment/violence)
+#   insult  = sexualized insults; in Moroccan speech mostly plain swearing (د القحبة) -> review separately
+#   context = girls, attraction, flirting, relationships, words with a common non-sexual meaning
+#
+# No arabizi (7wa, 9a7ba...): the ASR model writes Darija in Arabic script, so Latin-with-digits spellings
+# never appear in the transcripts and short ones (hwa = "he") only create false hits.
+
+[strong]
+# --- Darija / Arabic: sexual acts ---
+حوا، حوي، نحوي، تحوي، يحوي، حويت، تحوات، نتحوا، كيحوي، كايحوي
+نيك، ننيك، ينيك، تنيك، تناك، نياكة، ينكح، ناك، ناكوا، نيكي، نيكوا، حواية
+# sourced from Wiktionary "Moroccan Arabic vulgarities": ناك (to fuck), حواية, تكفات (masturbation)
+تكفات، تكفيتة، تكفيتات
+جنس، جنسي، سكس، سكسي، سكسية
+ممارسة الجنس، علاقة جنسية، علاقات جنسية، جماع، مجامعة، مضاجعة
+ممارسة حميمية، علاقة حميمة، شهوة، شبق، انتصاب، استمناء، العادة السرية
+اثارة جنسية، رعشة جنسية، اشباع جنسي، جنس فموي، جنس شرجي، فحولة، زنا
+# --- Darija / Arabic: genitals and vulgar body words ---
+زب، زبوب، زبوبة، طبون، طابون، طبابن، غنزوز، فشلوق، كس، كسم، قلوة، ترمة، طرمة، طيز، بزاز، بزازل، نهد، نهود، ثدي، اثداء
+قضيب، عضو ذكري، عضو تناسلي، خصية، خصيتان، مهبل، بظر، سائل منوي، منوي
+# --- Darija / Arabic: nudity, porn, prostitution, harassment/violence ---
+عريانة، معرية، عارية، عري، تعري، جسم مثير
+بورنو، اباحية، اباحي، افلام جنسية، افلام اباحية، مقاطع اباحية، فيديو جنسي
+صور عارية، صور فاضحة، محتوى جنسي، محادثة جنسية، كلام جنسي، سكستينغ، نودز
+دعارة، بورديل، تحرش، يتحرش، تحرش جنسي، اغتصاب، اغتصب، واقي ذكري
+
+# --- French ---
+sexe, sexuel, sexuelle, sexualite, sexualiser, coucher avec, baise, baisable, niquer, nique, kenner, peter le cul
+rapport sexuel, rapports sexuels, faire l'amour, coit, copulation, sodomie, sodomiser, levrette
+fellation, tailler une pipe, cunnilingus, cunni, branler, se branler, branlette, masturbation
+doigter, doigtage, orgasme, ejaculer, ejaculation, excitation sexuelle, libido, viol, violer, preservatif
+teub, beute, penis, zob, zgeg, couilles, testicules, chatte, techa, schneck, foufoune
+vagin, vulve, clitoris, seins, nichons, nenes, tetons, nibards, fesses, sperme, erection
+bonnasse, bonne meuf, meuf bonne, elle est bonne, elle est fraiche, elle est refaite, gros boule, gros cul
+gros seins, se faire une meuf, se taper une meuf, lever une meuf, pecho une meuf, plan cul, sexfriend
+coup d'un soir, fille facile, vide couilles, bombe sexuelle, escort, prostituee
+porno, pornographie, pornographique, film x, film porno, video x, video intime, sextape, sex tape
+sexting, sexto, sextos, onlyfans, mym, camgirl, camsex, contenu adulte, contenu x, photo intime
+photo nue, a poil, denudee, nudite, exhib, exhibitionnisme, nude, nudes, nude leak
+
+# --- English ---
+sex, sexual, sexuality, intercourse, coitus, fuckable, get laid, getting laid, one night stand
+hookup, hook up, hooking up, oral sex, anal sex, blowjob, blow job, handjob, hand job
+masturbation, masturbate, jerk off, jacking off, wank, wanking, rub one out, orgasm, cum, cumming
+ejaculate, ejaculation, arousal, horny, horniness, erection, boner, kink, foreplay, doggy style
+rape, raped, condom
+dick, cock, penis, schlong, ballsack, testicles, pussy, cunt, vagina, vulva, clit, clitoris
+boobs, boobies, tits, titties, breasts, nipples, cleavage, buttocks, semen
+fuckgirl, fuckboy, hooker, prostitute, sex worker, bad bitch, hot chick, hottie, milf, dilf, gilf
+smashable, smash or pass, would smash, clap cheeks, body count
+easy girl, promiscuous, thirst trap, gyat, gyatt, thicc, boob job, bbl, friends with benefits, fwb
+sneaky link, porn, pornography, pornographic, pornstar, porn star, adult content, nsfw, xxx, hentai
+lewd, send nudes, dick pic, sexcam, erotic, erotica, explicit content, rule34, r34, gooning
+
+[insult]
+قحبة، قحاب، قحبات، تقحاب، تقحب، مقحبة، قلاوي، شرموطة، شراويط، عاهرة، مومس، داعرة، شلكة، زامل، زوامل، زاملة
+pute, salope, petasse, pouffiasse, tchoin, tasspe, catin, garce
+slut, whore, hoe, skank, thot, hussy, bimbo
+
+[context]
+# --- Darija / Arabic: girls, attraction, flirting ---
+درية، دريات، بنت، بنات، شي درية، صاحبتي، صحبتي، صاحبتو، زوينة، غزالة، مزيونة، مزة، مزز، مثيرة
+بوسة، نبوس، تبوس، بوسان، تصاحيب، كنصاحب، كراش، جسمها، صدرها، اردافها، ارداف، مؤخرة
+عجباتني، طحت عليها، كنموت عليها، عشيقة، بنت حلوة، واحدة حلوة، امراة جميلة
+# --- Arabic: words with a frequent non-sexual meaning ---
+نكاح، معاشرة، مداعبة، هيجان، قذف، نشوة، حلمة، حلمات، فرج، عانة، تسريب صور، عذرية، بكارة، قواد
+# Wiktionary vulgar senses that also have an everyday meaning: تينة (fig), قنفود (hedgehog),
+# زنطيط / قزيبة (tail), زك (ass), عطاي (also "snitch")
+تينة، قنفود، زنطيط، قزيبة، زك، عطاي
+# --- French ---
+meuf, meufs, fille, filles, nana, nanas, gonzesse, femelle, copine, petite amie, draguer, drague
+choper, pecho, seduire, attirance, embrasser, bisou, bisous, rencard, desir, sexy, nue
+baiser, fourrer, penetrer, penetration, jouir, jouissance, bander, debander, sucer, lecher, fantasme
+cul, gland, poitrine, bite, verge, تبون، نايك، سيكس، بورن, chienne, trainee, bonne petite
+# --- English ---
+girl, girls, woman, women, chick, chicks, girlfriend, boyfriend, crush, babe, attractive, gorgeous
+flirt, flirting, dating, kiss, kissing, making out, seductive, temptation, rizz, pulling girls
+fuck, fucking, fucked, fucks, fingering, fingered, fetish, virgin, virginity, ass, arse, butt, booty
+baddie, situationship, curvy
+
+[ignore]
+# Exact word forms that look like a listed word with a prefix/ending but are ordinary words.
+# Add here any false hit you find in sex_talk_terms.csv (write the form as it appears in "heard").
+تاكسي، تاكسيات، كسكس، كسكسو، كسكسي، نهدي، نهديك، نهديها، نهديو، فزنا، وزنا، جنسيات، الجنسيات، زكي، زكيه
+# found in the 99 بلال بالليل episodes (2026-12-24): دزنا = "we passed", ودنيك = "your ears", غنهود = "I go down"
+دزنا، ودزنا، دزناها، ودنيك، فكلينيك، كلينيكي، فكسكسو، جماعي، الجماعي، الجماعات، غنهود، كنهود، نهودو، كنهودو، غنهودو، بجنسيات، والجنسيات
+
+# Removed from the original list (a common meaning would flood the results):
+#   Arabic: باغية (Darija "she wants"), ساقطة (failed an exam), جنسية (nationality), شي وحدة ("one"),
+#           قمر (moon), صاروخ (rocket), سخونة (fever/heat), بيض (eggs), مني ("from me"), ذكر (male/mention),
+#           أير (= French "air"), صدر (chest/issued), فرقها, تخراج العينين (insolence)
+#   French: putain (interjection), coucher (go to bed), pipe, mouiller, minou, queue, boule(s), uc, derriere,
+#           go, mec, gars, garcon, copain, couple, relation, chaud(e), date, hot, canon, bombe, fraiche, pouf,
+#           tass, ken, missionnaire
+#   English: smash that / hit that / tap that ("smash that like button")
+#   English: D, OF, ho, balls, nuts, cheeks, shaft, bone, bang, screw, smash, cake, thick, stacked, climax,
+#            game, player, pulling, baby, missionary, hot, cute, pretty, handsome, date, relationship, romance, boy(s),
+#            guy, female
+# Moved to [insult]: قلاوي (Wiktionary: also the expletive "fuck!" and "dude").
+# Not added although listed as vulgar on Wiktionary: ديال (mostly "of"), حليب (milk), كر (too short), نكت (jokes).
+# Moved to [context] (sexual in some uses, not most): تبون (Algerian president's name), bite/verge (English words), نايك (Nike), سيكس (six), بورن (born), fuck/fucking (used as swearing), sexy, baiser, sucer,
+#   jouir, bander, cul, ass, نكاح (also religious marriage), قذف (also "throw"/defamation), فرج (also a name).

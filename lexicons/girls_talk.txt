@@ -1,0 +1,41 @@
+# Word list: indirect sexual talk and sexualized "boys talk" about girls (wider net than sex_talk.txt).
+# Same format and matching rules as sex_talk.txt. Write bare words; prefixes/endings are matched.
+# Every section lists Darija (Arabic script), French and English forms: the speakers code-switch.
+#
+#   strong  = indirect sex / hooking up / picking up girls / looking at bodies (high signal)
+#   context = plain girl, dating and relationship words (low signal: most hits are not sexual)
+
+[ignore]
+# greetings: "الدراري والبنات" is the show's hello, not talk about girls
+والبنات، وبنات
+
+[strong]
+# --- sex said indirectly ---
+كتمارسو، تمارسو، كتمارس، كنمارس، نمارس، مارست، مارسنا
+نعست معاها، نعس معاها، ناعس معاها، بات معاها، بتنا معاها، نعستي معاه، نعست معاه
+جبتها للدار، دخلتها للدار، طلعتها للدار، دخلها للدار، الدار خاوية
+ليلة الدخلة، نهار الدخلة، عذراء، عذرية، بكارة
+coucher avec elle, passer la nuit avec, nuit de noces, vierge, virginite, premiere fois avec, ramener chez moi, appart vide
+slept with her, sleep with her, spent the night with, wedding night, virgin, lose virginity, take her home, netflix and chill
+# "relaxing back" removed: a viewer's username in this show, not a sex gag
+# --- picking up / hitting on girls ---
+نصيد، صيدتها، كنصيد، نتغزل، كنتغزل، تغزل، الغزل، كيغازل، نغازل، طيحتها، نطيحها، طيحها
+# نحرش/حرشت removed: Darija "to tease"; harassment = تحرش (in sex_talk.txt)
+كيتبسل، تبسل، كتقمر، مكبوت، مكبوتين، مصاحب معاها
+draguer, drague, dragueur, pecho, choper une meuf, accoster, brancher une fille, lourdingue, harceler, harcelement
+flirt, flirting, hit on, hitting on, pick up girls, pickup line, rizz, catcall, creep, thirsty
+# --- bodies, looks, clothes ---
+جسمها، صدرها، فخاضها، فخاذ، كتلبس قصير، صاية قصيرة، لابسة قصير، ديكولتي، مزيونة، مزة
+son corps, ses formes, decollete, jupe courte, mini jupe, bien foutue, belle gosse, bombe
+her body, her curves, short skirt, low cut, cleavage, hot girl, sexy
+# --- nightlife ---
+بنات الليل، شيخات، شيخة، الكباري
+filles de joie, boite de nuit, discotheque
+nightclub, strip club, stripper
+
+[context]
+# --- plain girls / dating / relationship words (mostly not sexual) ---
+بنت، بنات، درية، دريات، شي درية، البنية، مرا، عيالات، لعيالات، صاحبتي، صاحبتو، صحبتي، صاحبتك، الصاحبة
+غزالة، تصاحبت، نتصاحب، كنتصاحب، كتصاحب، مصاحبة، الكوبل، رجليها، الدخلة
+fille, filles, meuf, meufs, nana, copine, femme, femmes, rendez-vous, rencard, mignonne, canon
+girl, girls, girlfriend, woman, women, crush, dating, date night
