@@ -1,6 +1,6 @@
 .env
 .venv/
-data/
+/data/
 models/
 bin/
 __pycache__/

@@ -1,0 +1,94 @@
+{
+  "corpus": {
+    "episodes": 99,
+    "duration_min": 12563.42,
+    "speech_min": 11585.81,
+    "segments_with_text": 48388,
+    "words": 1746861
+  },
+  "denominator": {
+    "marked_non_talk_min": 246.44,
+    "talk_after_marked_min": 11339.37,
+    "estimated_leftover_filler_min": 495.2,
+    "estimated_leftover_filler_95ci_min": [
+      263,
+      916
+    ],
+    "filler_points": "9 of 198",
+    "real_talk_min": 10844.2,
+    "real_talk_hours": 180.7
+  },
+  "results_share_of_real_talk": {
+    "v2_strict": {
+      "minutes": 394.5,
+      "share": 0.0364,
+      "share_range": [
+        0.036,
+        0.038
+      ]
+    },
+    "v3_confirmed_incl_deep": {
+      "minutes": 468.15,
+      "share": 0.0432,
+      "share_range": [
+        0.042,
+        0.045
+      ],
+      "harassment_min": 104.87,
+      "share_without_harassment": 0.0335
+    },
+    "v3_estimated_total": {
+      "minutes": 559.5,
+      "share": 0.0516,
+      "share_95ci": [
+        0.0433,
+        0.0628
+      ],
+      "note": "random-sample estimate; deep pass not included by design"
+    }
+  },
+  "results_share_after_marked_removals_only": {
+    "v2_strict": 0.0348,
+    "v3_confirmed_incl_deep": 0.0413
+  },
+  "old_base_share_of_all_speech": {
+    "v2_strict": 0.0341,
+    "v3_confirmed_incl_deep": 0.0404
+  },
+  "deep_pass": {
+    "episodes_screened": [
+      25,
+      27,
+      74,
+      50,
+      84,
+      59,
+      53,
+      18,
+      15,
+      80,
+      10,
+      62,
+      47,
+      93,
+      40
+    ],
+    "rows": 26,
+    "added_min": 22.27,
+    "rows_per_round": [
+      9,
+      5,
+      7,
+      3,
+      2
+    ]
+  },
+  "topic_sample": {
+    "A_counted_min": 445.9,
+    "B_units_read": 118,
+    "B_yes": 6,
+    "C_units_read": 60,
+    "C_yes": 0,
+    "C_rule_of_three_upper_min": 391.2
+  }
+}
