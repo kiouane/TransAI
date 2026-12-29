@@ -20,16 +20,22 @@ PRE = r"(?:[وف]?(?:ب|ل|ك|د|كي|كا|غا|غ|تا)?(?:ال|ل)?)"
 # Possessive/plural endings. No ه: جنسي+ه would match جنسيه (nationality, after ة->ه).
 SUF = r"(?:ها|هم|كم|نا|ات|ين|ك|و|ي)?"
 SUF_T = r"(?:ها|هم|كم|نا|ك|و|ي)"  # ة is written ت before an ending: ترمة -> ترمتها
+# One translate pass: drop combining marks and unify letters. _MAP only touches Arabic letters,
+# which have no case, so applying it before lower() gives the same result as after.
+_TABLE = {**{c: None for c in range(0x110000) if unicodedata.combining(chr(c))}, **_MAP}
+_NONWORD = re.compile(r"[\W_]+")
+_RUN = re.compile(r"(.)\1{2,}")
 
 
 def normalize(text: str) -> str:
     """Search form: no diacritics/tatweel, unified Arabic letter variants, lowercase, no punctuation,
     letters stretched 3+ times cut to one (ههههه -> ه, niiiik -> nik)."""
-    t = unicodedata.normalize("NFKD", text or "")  # أ إ آ ؤ ئ -> base letter + combining hamza/madda
-    t = "".join(ch for ch in t if not unicodedata.combining(ch)).lower().translate(_MAP)
-    t = re.sub(r"[\W_]+", " ", t)
-    # keep one-letter tokens like "zzz" whole; otherwise "zzz" would become "x"
-    return " ".join(w if len(set(w)) == 1 else re.sub(r"(.)\1{2,}", r"\1", w) for w in t.split())
+    # NFKD: أ إ آ ؤ ئ -> base letter + combining hamza/madda, which _TABLE then drops
+    t = _NONWORD.sub(" ", unicodedata.normalize("NFKD", text or "").translate(_TABLE).lower())
+    if not _RUN.search(t):  # most segments: nothing stretched
+        return " ".join(t.split())
+    # keep one-letter tokens like "zzz" whole; otherwise "zzz" would become "z"
+    return " ".join(w if len(set(w)) == 1 else _RUN.sub(r"\1", w) for w in t.split())
 
 
 def load_lexicon(path: Path) -> dict:
