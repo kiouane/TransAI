@@ -20,16 +20,22 @@ PRE = r"(?:[وف]?(?:ب|ل|ك|د|كي|كا|غا|غ|تا)?(?:ال|ل)?)"
 # Possessive/plural endings. No ه: جنسي+ه would match جنسيه (nationality, after ة->ه).
 SUF = r"(?:ها|هم|كم|نا|ات|ين|ك|و|ي)?"
 SUF_T = r"(?:ها|هم|كم|نا|ك|و|ي)"  # ة is written ت before an ending: ترمة -> ترمتها
+# One translate pass: drop combining marks and unify letters. _MAP only touches Arabic letters,
+# which have no case, so applying it before lower() gives the same result as after.
+_TABLE = {**{c: None for c in range(0x110000) if unicodedata.combining(chr(c))}, **_MAP}
+_NONWORD = re.compile(r"[\W_]+")
+_RUN = re.compile(r"(.)\1{2,}")
 
 
 def normalize(text: str) -> str:
     """Search form: no diacritics/tatweel, unified Arabic letter variants, lowercase, no punctuation,
     letters stretched 3+ times cut to one (ههههه -> ه, niiiik -> nik)."""
-    t = unicodedata.normalize("NFKD", text or "")  # أ إ آ ؤ ئ -> base letter + combining hamza/madda
-    t = "".join(ch for ch in t if not unicodedata.combining(ch)).lower().translate(_MAP)
-    t = re.sub(r"[\W_]+", " ", t)
-    # keep one-letter tokens like "zzz" whole; otherwise "zzz" would become "x"
-    return " ".join(w if len(set(w)) == 1 else re.sub(r"(.)\1{2,}", r"\1", w) for w in t.split())
+    # NFKD: أ إ آ ؤ ئ -> base letter + combining hamza/madda, which _TABLE then drops
+    t = _NONWORD.sub(" ", unicodedata.normalize("NFKD", text or "").translate(_TABLE).lower())
+    if not _RUN.search(t):  # most segments: nothing stretched
+        return " ".join(t.split())
+    # keep one-letter tokens like "zzz" whole; otherwise "zzz" would become "z"
+    return " ".join(w if len(set(w)) == 1 else _RUN.sub(r"\1", w) for w in t.split())
 
 
 def load_lexicon(path: Path) -> dict:
@@ -56,21 +62,40 @@ def load_lexicon(path: Path) -> dict:
     return terms
 
 
+def _alt(terms) -> str:
+    """Regex alternation of literal terms as a prefix tree: Python's re tries alternatives one by one,
+    so a flat list of 500 terms is tried 500 times per position. Longer terms still win (each optional
+    ending is greedy), which is what the old longest-first flat list did."""
+    root = {}
+    for t in terms:
+        node = root
+        for ch in t:
+            node = node.setdefault(ch, {})
+        node[""] = {}  # a term ends here
+
+    def emit(node):
+        branches = [re.escape(ch) + emit(child) for ch, child in node.items() if ch]
+        if not branches:
+            return ""
+        body = branches[0] if len(branches) == 1 and "" not in node else "(?:" + "|".join(branches) + ")"
+        return body + "?" if "" in node else body
+    return emit(root)
+
+
 class Matcher:
     def __init__(self, terms: dict):
         self.ignore = {t for t, tier in terms.items() if tier == IGNORE}
         self.tier = {t: tier for t, tier in terms.items() if tier != IGNORE}
-        alt = lambda ts: "|".join(re.escape(t) for t in sorted(ts, key=len, reverse=True))  # noqa: E731
         ar = [t for t in self.tier if ARABIC.search(t)]
         la = [t for t in self.tier if not ARABIC.search(t)]
         self.t_form = {t[:-1] + "ت": t for t in ar if t.endswith("ه") and " " not in t}
         parts = []
         if ar:
-            parts.append(rf"(?<!\w){PRE}(?P<ar>{alt(ar)}){SUF}(?!\w)")
+            parts.append(rf"(?<!\w){PRE}(?P<ar>{_alt(ar)}){SUF}(?!\w)")
         if self.t_form:
-            parts.append(rf"(?<!\w){PRE}(?P<art>{alt(self.t_form)}){SUF_T}(?!\w)")
+            parts.append(rf"(?<!\w){PRE}(?P<art>{_alt(self.t_form)}){SUF_T}(?!\w)")
         if la:
-            parts.append(rf"(?<!\w)(?P<la>{alt(la)})s?(?!\w)")  # optional plural s
+            parts.append(rf"(?<!\w)(?P<la>{_alt(la)})s?(?!\w)")  # optional plural s
         self.rx = re.compile("|".join(parts)) if parts else None
 
     def find(self, text: str) -> list:
