@@ -62,21 +62,40 @@ def load_lexicon(path: Path) -> dict:
     return terms
 
 
+def _alt(terms) -> str:
+    """Regex alternation of literal terms as a prefix tree: Python's re tries alternatives one by one,
+    so a flat list of 500 terms is tried 500 times per position. Longer terms still win (each optional
+    ending is greedy), which is what the old longest-first flat list did."""
+    root = {}
+    for t in terms:
+        node = root
+        for ch in t:
+            node = node.setdefault(ch, {})
+        node[""] = {}  # a term ends here
+
+    def emit(node):
+        branches = [re.escape(ch) + emit(child) for ch, child in node.items() if ch]
+        if not branches:
+            return ""
+        body = branches[0] if len(branches) == 1 and "" not in node else "(?:" + "|".join(branches) + ")"
+        return body + "?" if "" in node else body
+    return emit(root)
+
+
 class Matcher:
     def __init__(self, terms: dict):
         self.ignore = {t for t, tier in terms.items() if tier == IGNORE}
         self.tier = {t: tier for t, tier in terms.items() if tier != IGNORE}
-        alt = lambda ts: "|".join(re.escape(t) for t in sorted(ts, key=len, reverse=True))  # noqa: E731
         ar = [t for t in self.tier if ARABIC.search(t)]
         la = [t for t in self.tier if not ARABIC.search(t)]
         self.t_form = {t[:-1] + "ت": t for t in ar if t.endswith("ه") and " " not in t}
         parts = []
         if ar:
-            parts.append(rf"(?<!\w){PRE}(?P<ar>{alt(ar)}){SUF}(?!\w)")
+            parts.append(rf"(?<!\w){PRE}(?P<ar>{_alt(ar)}){SUF}(?!\w)")
         if self.t_form:
-            parts.append(rf"(?<!\w){PRE}(?P<art>{alt(self.t_form)}){SUF_T}(?!\w)")
+            parts.append(rf"(?<!\w){PRE}(?P<art>{_alt(self.t_form)}){SUF_T}(?!\w)")
         if la:
-            parts.append(rf"(?<!\w)(?P<la>{alt(la)})s?(?!\w)")  # optional plural s
+            parts.append(rf"(?<!\w)(?P<la>{_alt(la)})s?(?!\w)")  # optional plural s
         self.rx = re.compile("|".join(parts)) if parts else None
 
     def find(self, text: str) -> list:
