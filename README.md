@@ -128,7 +128,7 @@ video, for graphs over time):
 
 ## How it works, and why
 
-**Why there's no YouTube API key.** You chose not to use the YouTube Data API. yt-dlp lists the channel tabs
+**Why there's no YouTube API key.** I chose not to use the YouTube Data API you may face blockage if you are trying to donwload +200 videos with the same IP, you can bypass it with a lot of tools (free) or simply a lay download. yt-dlp lists the channel tabs
 and downloads public audio. It sends no cookies and does no login, so private, members-only and age-restricted
 videos are recorded as `unavailable` and never worked around. Publication dates are filled in when each video is
 processed. To use your own audio files instead, put `<video_id>.<ext>` files in `data/local_audio/`.
